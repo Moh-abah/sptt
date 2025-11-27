@@ -1,0 +1,25 @@
+version: '3.8'
+
+services:
+  speech-to-text:
+    build: .
+    container_name: speech-to-text-app
+    ports:
+      - "8802:8000"
+    volumes:
+      - ./models:/app/models
+      - ./storage:/app/storage
+      - ./app:/app/app
+      - ./fonts:/app/fonts
+    environment:
+      - MODEL_SIZE=medium
+      - TEMP_DIR=/app/storage/temp
+      - OUTPUT_DIR=/app/storage/output
+      - CLEANUP_HOURS=24
+      - CLEANUP_INTERVAL=1
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
