@@ -8,7 +8,7 @@ mkdir -p fonts
 # تحميل خط عربي مجاني (Amiri)
 if [ ! -f "fonts/arabic.ttf" ]; then
     echo "تحميل خط Amiri العربي..."
-    wget -O fonts/arabic.ttf "https://github.com/alfatype/amiri-font/releases/download/1.000/Amiri-0.109.ttf"
+    wget -O fonts/arabic.ttf "https://github.com/aliftype/amiri/raw/main/fonts/Amiri-Regular.ttf"
 fi
 
 # نسخ الخطوط إلى مجلد النظام إذا لزم الأمر
